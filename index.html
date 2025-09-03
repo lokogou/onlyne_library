@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliothèque en Ligne</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Bienvenue à la Bibliothèque en Ligne 📖</h1>
+            <nav>
+				<li><a href="index.html">Accueil</a></li>
+                <li><a href="wishlist.php">Ma liste de lecture</a></li>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="welcome-section">
+            <p>Explorez notre vaste collection de livres en ligne. Utilisez la barre de recherche ci-dessous pour trouver votre prochaine lecture préférée.</p>
+        </section>
+
+        <section class="search-section">
+            <h2>Rechercher un livre</h2>
+            <form id="search-form">
+                <input type="text" id="search-query" name="query" placeholder="Titre ou auteur..." required>
+                <select id="search-type" name="search_type">
+                    <option value="titre">Titre</option>
+                    <option value="auteur">Auteur</option>
+                </select>
+                <button type="submit" class="search-button">Rechercher</button>
+            </form>
+        </section>
+
+        <section id="results-section">
+            </section>
+    </main>
+
+    <script>
+        document.getElementById('search-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const query = document.getElementById('search-query').value;
+            const searchType = document.getElementById('search-type').value;
+
+            fetch(`search_books.php?query=${encodeURIComponent(query)}&search_type=${encodeURIComponent(searchType)}`)
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('results-section').innerHTML = data;
+                })
+                .catch(error => {
+                    console.error('Erreur lors de la recherche:', error);
+                    document.getElementById('results-section').innerHTML = '<p>Une erreur est survenue lors de la recherche.</p>';
+                });
+        });
+    </script>
+	
+	<footer>
+        <p>&copy; 2025 @ Mahunan wilfried @</p>
+    </footer>
+</body>
+</html>
